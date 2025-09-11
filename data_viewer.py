@@ -8,6 +8,7 @@
 #     "vtk==9.5.1",
 # ]
 # ///
+
 import marimo
 
 __generated_with = "0.15.2"
@@ -32,7 +33,7 @@ def _(mo):
     # Data Viewer
     ## Configure setup
     ⚙️ **How it is done**:
-    Get the data (`data.h5` and `mesh.h5`) from the DaRUS repository and place them in the same directory as this notebook.
+    Get the data (`data.h5` and `mesh.h5`) from the [DaRUS repository](https://darus.uni-stuttgart.de/dataset.xhtml?persistentId=doi:10.18419/DARUS-5120) and place them in the same directory as this notebook.
     """
     )
     return
@@ -59,7 +60,7 @@ def _(mo):
         r"""
     ## Select a parameter configuration
     ⚙️ **How it is done**:
-    Choose the diffusion coefficient for the bulk $D_\Omega$ as well as the GB thickness $2h$ and the overall size of the RVE $l$ in arbitrary units. The sliders for the relation between the in-plane and normal GB diffusion coefficients $D_\Vert/D_\Omega$ and $D_\perp/D_\Omega$ indicate which simulation results are available within the data base. Select any configuration of your choice.
+    Choose the diffusion coefficient for the bulk $D_\Omega$ as well as the GB thickness $2h$ and the overall size of the RVE $l$ in arbitrary units. The sliders for the relation between the in-plane and normal GB diffusion coefficients $D_\Vert/D_\Omega$ and $D_\perp/D_\Omega$ indicate which simulation results are available within the data base (based on the corresponding 2d representation). Select any configuration of your choice.
     """
     )
     return
@@ -93,11 +94,11 @@ def _(D_bulk_input, h_input, l_input, mo, np):
 
     pi_para_min = Pi_para_min + pi_bulk_log + pi_l_log - pi_h_log
     pi_para_max = Pi_para_max + pi_bulk_log + pi_l_log - pi_h_log
-    slider_para = mo.ui.slider(start=pi_para_min, stop=pi_para_max, step=0.25, label=r'$\log_{10}(D_\Vert/D_\Omega)$')
+    slider_para = mo.ui.slider(start=pi_para_min, stop=pi_para_max, step=0.25, value=0, label=r'$\log_{10}(D_\Vert/D_\Omega)$')
 
     pi_perp_min = Pi_perp_min + pi_bulk_log + pi_h_log - pi_l_log
     pi_perp_max = Pi_perp_max + pi_bulk_log + pi_h_log - pi_l_log
-    slider_perp = mo.ui.slider(start=pi_perp_min, stop=pi_perp_max, step=0.25, label=r'$\log_{10}(D_\perp/D_\Omega)$')
+    slider_perp = mo.ui.slider(start=pi_perp_min, stop=pi_perp_max, step=0.25, value=0, label=r'$\log_{10}(D_\perp/D_\Omega)$')
     return (
         D_0,
         l_0,
@@ -184,7 +185,7 @@ def _(Pi_para, Pi_perp, fn_data, h5py):
 
 @app.cell(hide_code=True)
 def _(mo, sim_idx_match):
-    mo.md(rf"""**Index of matching full-field data in the data base**: {sim_idx_match:03}""")
+    mo.md(rf"""**Index of matching full-field data in the database**: {sim_idx_match:03}""")
     return
 
 
@@ -384,11 +385,12 @@ def _(D_0, mo, np, pi_h, pi_perp):
             `X_NET_INFLUX` with {scaling_factor:.4f}\n
             `X_FIRST_ORDER_MODE_ABS` with {scaling_factor:.4f}\n
             `X_SECOND_ORDER_MODE` with {scaling_factor**2:.4f}'''))
-
-    if not np.isclose(pi_perp*D_0, 1):
+    elif not np.isclose(pi_perp*D_0, 1):
         scaling_factor = pi_perp*D_0
         mo.output.append(mo.md(f'''
             `X_NET_INFLUX` with {scaling_factor:.4f}'''))
+    else:
+        mo.output.append(mo.md('None.'))
     return
 
 
