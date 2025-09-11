@@ -1,0 +1,5 @@
+__pycache__
+
+# Ignore all data files in this repository
+*.h5
+*.xdmf

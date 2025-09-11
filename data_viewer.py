@@ -1,3 +1,13 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = [
+#     "h5py==3.14.0",
+#     "lxml==6.0.1",
+#     "numpy==2.3.3",
+#     "pyvista==0.46.3",
+#     "vtk==9.5.1",
+# ]
+# ///
 import marimo
 
 __generated_with = "0.15.2"
@@ -55,7 +65,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     D_bulk_input = mo.ui.text(label=r'$D_\Omega$', value='1.')
     h_input = mo.ui.text(label=r'$h$', value='0.0031622776601683794')
@@ -66,7 +76,7 @@ def _(mo):
     return D_bulk_input, h_input, l_input
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(D_bulk_input, h_input, l_input, mo, np):
     # Define reference quantities
     D_0 = float(D_bulk_input.value)
@@ -103,7 +113,7 @@ def _(D_bulk_input, h_input, l_input, mo, np):
     )
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(
     D_0,
     mo,
@@ -119,7 +129,7 @@ def _(
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(pi_bulk_log, pi_h_log, pi_l_log, slider_para, slider_perp):
     pi_bulk = 10**pi_bulk_log
     pi_h = 10**pi_h_log
@@ -135,7 +145,7 @@ def _(pi_bulk_log, pi_h_log, pi_l_log, slider_para, slider_perp):
     return Pi_para, Pi_perp, pi_bulk, pi_h, pi_l, pi_para, pi_perp
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(D_0, Pi_para, Pi_perp, l_0, mo, pi_bulk, pi_h, pi_l, pi_para, pi_perp):
     mo.md(
         rf"""
@@ -152,14 +162,14 @@ def _(D_0, Pi_para, Pi_perp, l_0, mo, pi_bulk, pi_h, pi_l, pi_para, pi_perp):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(Pi_para, Pi_perp, np):
     assert Pi_para in np.linspace(-5,0,21), 'No data available for this configuration of Pi_para!'
     assert Pi_perp in np.linspace(0,5,21), 'No data available for this configuration of Pi_perp!'
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(Pi_para, Pi_perp, fn_data, h5py):
     sim_idx_match = -1
     with h5py.File(fn_data, 'r') as f:
@@ -172,7 +182,7 @@ def _(Pi_para, Pi_perp, fn_data, h5py):
     return (sim_idx_match,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo, sim_idx_match):
     mo.md(rf"""**Index of matching full-field data in the data base**: {sim_idx_match:03}""")
     return
@@ -190,7 +200,7 @@ def _(mo):
 
     - After selecting a parameter configuration above, mesh data and respective simulation data are linked via an `xdmf`-file. Simply select a file name and press the button to generate the required file.
     - For a thorough investigation of all data this file can be directly opened in ParaView.
-    - Alternatively, select a mesh (bulk or GB) and the one of the point or cell data fields within the notebook. A separate window will open for an interactive 3d visualization. Note that the new window needs to be closed in order to proceed within the notebook.
+    - Alternatively, select a mesh (bulk or GB) and one of the point or cell data fields within the notebook. A separate window will open for an interactive 3d visualization. Note that the new window needs to be closed in order to proceed within the notebook.
 
     🧮 **Rescaling of data**:
     Note that some of the displayable data fields depend on the 5d parameter set. Therefore, a rescaling of the field magnitude needs to be applied for certain configurations (namely changes of $h$ and $D_\perp$). If this applies the rescaling factors are displayed below next to the unscaled fields.
@@ -204,7 +214,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     fn_xdmf_input = mo.ui.text(label='Name of xdmf file:', value='visu.xdmf')
     fn_xdmf_input
@@ -317,14 +327,14 @@ def _(ET, fn_data, fn_mesh, h5py):
     return ExportData, ExportGeometryAndMesh
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     export_visu = mo.ui.run_button(label="Create visualization")
     export_visu
     return (export_visu,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(
     ET,
     ExportData,
@@ -382,7 +392,7 @@ def _(D_0, mo, np, pi_h, pi_perp):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(export_visu, fn_xdmf, pv, vtk):
     if export_visu.value:
         reader = vtk.vtkXdmfReader()
@@ -394,7 +404,7 @@ def _(export_visu, fn_xdmf, pv, vtk):
     return (multi_block,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(export_visu, mo, multi_block):
     dropdown_mesh = None
     if export_visu.value:
@@ -403,7 +413,7 @@ def _(export_visu, mo, multi_block):
     return (dropdown_mesh,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(dropdown_mesh, mo, multi_block):
     tabs = None
     if dropdown_mesh != None:
@@ -421,7 +431,7 @@ def _(dropdown_mesh, mo, multi_block):
     return cell_dropdown, mesh, tabs, vx_dropdown
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(cell_dropdown, dropdown_mesh, mesh, pv, tabs, vx_dropdown):
     if tabs != None:
         if dropdown_mesh.value != None:
@@ -453,7 +463,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(
     D_0,
     fn_data,
@@ -500,7 +510,7 @@ def _(
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _():
     return
 
