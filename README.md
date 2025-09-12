@@ -1,4 +1,5 @@
 # Supplemental data for diffusion in polycrystalline materials
+[![Identifier](https://img.shields.io/badge/doi-10.18419%2Fdarus--5337-d45815.svg)](https://doi.org/10.18419/darus-5337)
 ## Preliminaries
 This repository provides an interactive and easy-to-use interface for the supplemental data of the article "A collapsed interface approach to resolve grain boundaries in finite element simulations of polycrystalline diffusion" ([link to article](https://doi.org/10.1016/j.commatsci.2025.114172)). This includes a direct translation between 5d and 2d parameter representations.
 
